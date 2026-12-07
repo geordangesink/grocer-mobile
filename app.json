@@ -8,7 +8,7 @@
     "userInterfaceStyle": "dark",
     "backgroundColor": "#101310",
     "ios": {
-      "bundleIdentifier": "app.grocer.mobile",
+      "bundleIdentifier": "com.realpainpoints.grocer",
       "supportsTablet": true,
       "infoPlist": {
         "NSLocalNetworkUsageDescription": "Grocer downloads builds from peers and hosts verified iOS builds on your local network for installation."
@@ -16,7 +16,7 @@
       "appleTeamId": "99564YDV39"
     },
     "android": {
-      "package": "app.grocer.mobile",
+      "package": "com.realpainpoints.grocer",
       "permissions": [
         "android.permission.REQUEST_INSTALL_PACKAGES"
       ]
