@@ -1,0 +1,11 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+android {
+  namespace 'app.grocer.installer'
+  defaultConfig {
+    versionName '0.1.0'
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "expo": {
+    "name": "Grocer",
+    "slug": "grocer-mobile",
+    "version": "0.1.0",
+    "icon": "./assets/icon.png",
+    "orientation": "default",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#101310",
+    "ios": {
+      "bundleIdentifier": "app.grocer.mobile",
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSLocalNetworkUsageDescription": "Grocer downloads builds from peers and hosts verified iOS builds on your local network for installation."
+      },
+      "appleTeamId": "99564YDV39"
+    },
+    "android": {
+      "package": "app.grocer.mobile",
+      "permissions": [
+        "android.permission.REQUEST_INSTALL_PACKAGES"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "minSdkVersion": 29
+          }
+        }
+      ]
+    ]
+  }
+}

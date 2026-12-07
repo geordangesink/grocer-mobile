@@ -1,0 +1,81 @@
+{
+  "name": "grocer-mobile",
+  "productName": "Grocer",
+  "version": "0.1.0",
+  "private": true,
+  "main": "index.js",
+  "scripts": {
+    "bundle:bare": "bare-pack --host ios-arm64 --host ios-arm64-simulator --host ios-x64-simulator --host android-arm64 --host android-x64 --linked --out src/worker.bundle.js workers/catalog.js",
+    "bundle:react-native": "npm run bundle:bare && node scripts/bundle-mobile.js",
+    "build": "pear-build --ios-arm64 out/ios/Grocer --ios-arm64-simulator out/ios/Grocer --ios-x64-simulator out/ios/Grocer --android-arm64 out/android/Grocer --package package.json --config pear.json --target dist/ota",
+    "update": "npm run bundle:react-native && npm run build",
+    "prebuild": "expo prebuild",
+    "build:ios": "bash scripts/build-ios.sh",
+    "build:android": "bash scripts/build-android.sh",
+    "link:ios": "bare-link --preset ios --out node_modules/react-native-bare-kit/ios/addons workers/catalog.js",
+    "link:android": "bare-link --preset android --out node_modules/react-native-bare-kit/android/src/main/addons workers/catalog.js",
+    "start": "npm run bundle:bare && expo start",
+    "ios": "npm run bundle:bare && npm run link:ios && expo run:ios",
+    "android": "npm run bundle:bare && npm run link:android && expo run:android",
+    "production:ios": "npm run ios -- --configuration Release",
+    "production:android": "npm run android -- --variant release",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "test:core": "node --test test/*.test.js",
+    "test": "npm run test:core && npm run typecheck && npm run lint"
+  },
+  "dependencies": {
+    "b4a": "^1.8.0",
+    "bare-fs": "^4.5.0",
+    "bare-https": "4.0.0",
+    "bare-net": "2.3.3",
+    "bare-path": "^3.1.2",
+    "bare-url": "^2.3.2",
+    "corestore": "7.16.1",
+    "expo": "~55.0.32",
+    "expo-build-properties": "~55.0.18",
+    "expo-file-system": "~55.0.26",
+    "expo-modules-core": "~55.0.27",
+    "expo-sharing": "~55.0.25",
+    "framed-stream": "^1.0.1",
+    "hypercore-id-encoding": "^1.3.0",
+    "hyperdrive": "13.3.4",
+    "hyperswarm": "4.17.2",
+    "react": "19.2.0",
+    "react-native": "0.83.2",
+    "react-native-bare-kit": "0.16.0",
+    "react-native-safe-area-context": "~5.6.2",
+    "sodium-native": "5.2.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "@types/react": "~19.2.10",
+    "bare-link": "^4.0.1",
+    "bare-pack": "^2.0.0",
+    "eslint": "^9.39.5",
+    "eslint-config-expo": "~55.0.0",
+    "hyperdht": "^6.37.0",
+    "pear-build": "^1.3.2",
+    "prettier": "^3.10.1",
+    "typescript": "~5.9.2"
+  },
+  "overrides": {
+    "sodium-native": "$sodium-native",
+    "bare-type": "1.4.0"
+  },
+  "imports": {
+    "https": {
+      "bare": "bare-https"
+    },
+    "net": {
+      "bare": "bare-net"
+    },
+    "fs": {
+      "bare": "bare-fs"
+    },
+    "path": {
+      "bare": "bare-path"
+    }
+  }
+}

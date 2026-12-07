@@ -1,0 +1,9 @@
+.expo/
+ios/
+android/
+out/
+dist/
+node_modules/
+modules/*/android/build/
+src/worker.bundle.js
+package-lock.json
