@@ -41,11 +41,12 @@ function start() {
   const stream = new FramedStream(next.IPC)
   pipe = stream
   stream.on('data', frame => {
-    const { id, bytes, value, error, closedInstall } = JSON.parse(b4a.toString(frame))
+    const { id, bytes, row, value, error, closedInstall } = JSON.parse(b4a.toString(frame))
     if (closedInstall !== undefined) { finishInstall(closedInstall); return }
     const entry = waiting.get(id)
     if (!entry) return
     if (typeof bytes === 'number') { entry.progress?.(bytes); return }
+    if (row) { entry.progress?.(row); return }
     waiting.delete(id)
     if (error) entry.reject(new Error(error))
     else entry.resolve(value)

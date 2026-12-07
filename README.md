@@ -2,21 +2,23 @@
 
 > **Prototype disclaimer:** Grocer is highly vibe coded.
 
-Open **Add project** and paste the catalog link copied from Grocer desktop’s signed mobile builds tab. Keep at least one seeder running. Projects are saved on this device. The release list shows packages for the current platform.
+Tap **+**, paste the app’s `pear://` drive link, and tap **Add app**. The library shows the app icon, name, current version and Hyperdrive length. Grocer reads `productName` or `name` from the drive’s `package.json` and uses the Pear link when neither is available. Keep a seeder online for new downloads.
 
-**Android.** Tap **Install APK**. Grocer downloads the APK over Pear, checks its size and SHA-256 digest, and hands it to Android’s package installer. The first install may open Android’s per-app installation settings. Allow Grocer, return, and tap **Install APK** again. Android checks the signature and asks for confirmation.
+Tap **Install** beside an app for its current signed build. Open the app and expand **Versions** to choose an earlier build. Grocer reads version metadata in the background and remembers it on this device. A Pear drive containing only a package manifest can also appear in the library. Install becomes available when the catalog contains a signed build for your platform.
 
-**iOS.** **Save IPA** downloads the file over Pear and verifies its size and SHA-256. An Ad Hoc IPA must include the iPhone in its provisioning profile. **Install on iOS** uses the project’s HTTPS install gateway when configured.
+**Android.** Grocer downloads the APK over Pear, checks its size and SHA-256 digest, and hands it to Android’s package installer. The first install may open Android’s per-app installation settings. Allow Grocer, return, and tap **Install** again. Android checks the signature and asks for confirmation.
+
+**iOS.** **Save IPA** downloads the file over Pear and verifies its size and SHA-256. An Ad Hoc IPA must include the iPhone in its provisioning profile. **Install** uses the app’s HTTPS install gateway when configured.
 
 ### Installation over the local network
 
-Grocer desktop uses `https://realpainpoints.com/grocer` as the default install manifest gateway for new iOS catalogs. Leave the override empty on the phone to follow the published catalog. The publisher [registers each release](../ios-install-gateway/README.md) once. When you tap **Install on iOS**, Grocer checks that registration, downloads the signed IPA over Pear, and verifies its size and SHA-256. iOS reads the small manifest from the gateway and retrieves the verified IPA from Grocer on the iPhone’s private LAN address. The gateway receives the catalog key, release digest, LAN address, port and a temporary session token. Stay on Wi-Fi or Ethernet and keep Grocer open during the installation.
+Grocer desktop uses `https://realpainpoints.com/grocer` as the default install manifest gateway for new iOS catalogs. Leave the override empty on the phone to follow the published catalog. The publisher registers each release once. When you tap **Install**, Grocer checks that registration, downloads the signed IPA over Pear, and verifies its size and SHA-256. iOS reads the small manifest from the gateway and retrieves the verified IPA from Grocer on the iPhone’s private LAN address. The gateway receives the catalog key, release digest, LAN address, port and a temporary session token. Stay on Wi-Fi or Ethernet and keep Grocer open during the installation.
 
 If both the published catalog and the phone’s override omit a gateway, Grocer serves both the manifest and the IPA on the iPhone’s Wi-Fi or Ethernet address. To switch an existing catalog to the hosted manifest, publish its gateway in Grocer desktop, then tap **Refresh builds** on the phone.
 
 On first use, Safari downloads the **Grocer Local Installation** profile over HTTP from the iPhone’s current LAN address. Install it and enable full trust in **Settings → General → About → Certificate Trust Settings**. If the phone used the previous loopback certificate, install and trust the replacement profile once. The signing key stays on this iPhone. Grocer issues a certificate for the active IP each time, so changing Wi-Fi networks does not require reinstalling the profile.
 
-If your organization already runs an [HTTPS install gateway](../ios-install-gateway/README.md), enter its address in the catalog or in **Edit project**. Grocer then sends the install request there.
+If your organization runs an HTTPS install gateway, enter its address in the catalog or open the app in Grocer and tap **Settings** to set an override.
 
 Maintainers build signed releases with [Grocer CI](https://github.com/geordangesink/grocer-ci-build).
 
